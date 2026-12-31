@@ -1,0 +1,330 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Work Mode x Listening Room：按工作状态与情绪编排本地音乐。" />
+  <meta name="theme-color" content="#e9e4d3" />
+  <meta name="application-name" content="Work Mode x Listening Room" />
+  <meta name="application-version" content="0.1.0" />
+  <meta name="author" content="WEI Shengnan" />
+  <meta name="copyright" content="Copyright 2026 WEI Shengnan" />
+  <meta name="apple-mobile-web-app-title" content="Work Mode x Listening Room" />
+  <title>Work Mode x Listening Room · 情绪氛围播放器</title>
+  <link rel="icon" type="image/svg+xml" href="./logo.svg" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body data-playing="false">
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="7" y="5.5" width="3.4" height="13" rx="1" fill="currentColor"/><rect x="13.6" y="5.5" width="3.4" height="13" rx="1" fill="currentColor"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M7 6v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18.5 6.2 9.5 12l9 5.8z" fill="currentColor"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M17 6v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M5.5 6.2 14.5 12l-9 5.8z" fill="currentColor"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M4 7h3.2c4.6 0 5 10 9.6 10H20M4 17h3.2c1.4 0 2.4-.8 3.3-2M13.4 8.9C14.3 7.8 15.3 7 16.8 7H20M17 4l3 3-3 3M17 14l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 2.8 20.2 6 17 9.2M4 11V9a3 3 0 0 1 3-3h13M7 21.2 3.8 18 7 14.8M20 13v2a3 3 0 0 1-3 3H4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.5h3.4L12 5.5v13L7.4 14.5H4z" fill="currentColor"/><path d="M15.4 9a4.5 4.5 0 0 1 0 6M18 6.6a8 8 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.4L12 5.5v13L7.4 14.5H4z" fill="currentColor"/><path d="m15.5 9.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-lyrics" viewBox="0 0 24 24"><path d="M5 7h14M5 11.5h14M5 16h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M17.8 15.2v4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="15.6" cy="19.3" r="1.9" fill="currentColor"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><path d="M9.2 8.7a2.9 2.9 0 0 1 5.6 1c0 2.1-2.8 2.3-2.8 4.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="17.5" r="1.1" fill="currentColor"/></symbol>
+    <symbol id="i-quad-q1" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="7.4" fill="currentColor"/>
+      <circle cx="24" cy="24" r="11.6" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.2"/>
+      <path d="M24 5.5v4.2M24 38.3v4.2M5.5 24h4.2M38.3 24h4.2M10.9 10.9l3 3M34.1 34.1l3 3M37.1 10.9l-3 3M13.9 34.1l-3 3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-quad-q2" viewBox="0 0 48 48">
+      <path d="M27.5 5 10.5 27h11.2l-2.2 16L37 19.5H25.3z" fill="currentColor" fill-opacity=".9" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="m28 13.5-6 9M23 29.5l-2 5.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".35"/>
+    </symbol>
+    <symbol id="i-quad-q3" viewBox="0 0 48 48">
+      <path d="M14.5 29c-5 0-8-3-7-7.8 1-4 5-6 9-5 3-6.6 11-8.8 17-5 4-2 8-1 10 2 5-1 9 2 10 6 4 0 7 3 6 7 0 2-2 2.8-4 2.8z" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M15 35.5 13 40M23 35.5l-2 4.5M31 35.5l-2 5M39 35.5l-2 4.5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-quad-q4" viewBox="0 0 48 48">
+      <path d="M29.5 6.5a17 17 0 1 0 11.3 29.5A16.2 16.2 0 0 1 29.5 6.5z" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M37 9.5c.45 2.5 1.5 3.55 4 4-2.5.45-3.55 1.5-4 4-.45-2.5-1.5-3.55-4-4 2.5-.45 3.55-1.5 4-4z" fill="currentColor" stroke="none"/>
+      <circle cx="39" cy="19" r="1.2" fill="currentColor" stroke="none" opacity=".7"/>
+    </symbol>
+    <symbol id="i-cover-note" viewBox="0 0 48 48">
+      <path d="M19 33V14.5l15-3.2v17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="m19 19.2 15-3.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".65"/>
+      <ellipse cx="15.8" cy="34.2" rx="4.3" ry="3.2" transform="rotate(-18 15.8 34.2)" fill="currentColor"/>
+      <ellipse cx="30.8" cy="29.8" rx="4.3" ry="3.2" transform="rotate(-18 30.8 29.8)" fill="currentColor"/>
+    </symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark"><img src="./logo.svg" alt="" width="40" height="40" /></div>
+      <div class="brand-copy">
+        <div class="brand-title">
+          <h1>WORK MODE x LISTENING ROOM</h1>
+        </div>
+        <p>情绪氛围播放器</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <div class="sync" id="sync" title="">
+        <span class="dot" id="sync-dot"></span>
+        <span id="sync-text">连接中…</span>
+      </div>
+      <button class="help-btn" id="btn-about" type="button" title="关于 Work Mode x Listening Room" aria-label="关于 Work Mode x Listening Room" aria-haspopup="dialog" aria-controls="about-dialog">
+        <svg class="ic" aria-hidden="true"><use href="#i-help"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="side-card">
+        <div class="side-title"><span>工作状态</span></div>
+        <div class="stations" id="stations"></div>
+      </div>
+      <div class="side-card">
+        <div class="side-title"><span>曲库分布</span><span class="side-total" id="library-total"></span></div>
+        <div class="quad-stats" id="quad-stats"></div>
+      </div>
+    </aside>
+
+    <section class="content">
+      <section class="hero panel" id="hero">
+        <svg class="hero-scene" viewBox="0 0 1000 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g class="scene-station scene-writing">
+            <g class="scene-write-sheet">
+              <rect class="scene-write-paper" x="710" y="40" width="142" height="178" rx="10"/>
+              <path class="scene-write-rule" d="M731 70h98M731 184h98"/>
+              <path class="scene-write-ink scene-write-ink-1" pathLength="1" d="M732 91c15-7 24 6 39 0s27 5 42-1 19 3 25 0"/>
+              <path class="scene-write-ink scene-write-ink-2" pathLength="1" d="M732 116c12 5 24-5 37 0s25-4 39 0 20-3 30 0"/>
+              <path class="scene-write-ink scene-write-ink-3" pathLength="1" d="M732 141c16-6 25 5 40 0s27 4 43-1"/>
+              <path class="scene-write-ink scene-write-ink-4" pathLength="1" d="M732 163c13 4 24-4 36 0s22-3 33 0"/>
+            </g>
+            <g class="scene-write-pen">
+              <path class="scene-write-pen-body" d="m854 91 14 11-48 70-22 8 7-22z"/>
+              <path class="scene-write-pen-detail" d="m847 105 14 11M805 149l14 11M798 180l7-22 15 14z"/>
+            </g>
+            <circle class="scene-write-point" cx="798" cy="180" r="3"/>
+          </g>
+          <g class="scene-station scene-reflecting">
+            <circle class="scene-reflect-halo" cx="790" cy="105" r="66"/>
+            <path class="scene-reflect-moon" d="M792 48a55 55 0 1 0 49 83 45 45 0 0 1-49-83z"/>
+            <g class="scene-reflect-rings">
+              <ellipse cx="790" cy="177" rx="116" ry="24"/>
+              <ellipse cx="790" cy="177" rx="79" ry="15"/>
+              <ellipse cx="790" cy="177" rx="43" ry="8"/>
+            </g>
+            <path class="scene-reflect-star scene-reflect-star-1" d="M687 77v12M681 83h12"/>
+            <path class="scene-reflect-star scene-reflect-star-2" d="M887 66v9M882.5 70.5h9"/>
+            <circle class="scene-reflect-star scene-reflect-star-3" cx="889" cy="130" r="2.5"/>
+          </g>
+          <g class="scene-station scene-nap">
+            <g class="scene-rest-breath">
+              <ellipse cx="790" cy="126" rx="123" ry="91"/>
+              <ellipse cx="790" cy="126" rx="98" ry="72"/>
+            </g>
+            <g class="scene-rest-pillow">
+              <path class="scene-rest-pillow-body" d="M739 78c25-10 80-10 103 0 13 20 14 66 1 87-25 11-82 11-106 0-13-22-12-66 2-87z"/>
+              <path class="scene-rest-seam" d="M752 91c20-7 59-7 77 0M751 151c21 7 59 7 78 0"/>
+              <path class="scene-rest-sleep" d="M772 122c7 6 14 6 21 0M804 122c7 6 14 6 21 0"/>
+            </g>
+            <path class="scene-rest-z scene-rest-z-one" d="M868 82h13l-13 14h13"/>
+            <path class="scene-rest-z scene-rest-z-two" d="M891 59h10l-10 11h10"/>
+          </g>
+          <g class="scene-station scene-coding">
+            <g class="scene-code-window">
+              <rect class="scene-code-screen" x="690" y="49" width="196" height="153" rx="12"/>
+              <path class="scene-code-bar" d="M690 82h196"/>
+              <circle class="scene-code-dot" cx="709" cy="66" r="3"/>
+              <circle class="scene-code-dot scene-code-dot-2" cx="723" cy="66" r="3"/>
+              <circle class="scene-code-dot scene-code-dot-3" cx="737" cy="66" r="3"/>
+              <path class="scene-code-line scene-code-line-1" pathLength="1" d="M716 105h74"/>
+              <path class="scene-code-line scene-code-line-2" pathLength="1" d="M731 128h113"/>
+              <path class="scene-code-line scene-code-line-3" pathLength="1" d="M731 151h82"/>
+              <path class="scene-code-cursor" d="M824 163v14"/>
+              <rect class="scene-code-scan" x="704" y="91" width="168" height="2" rx="1"/>
+            </g>
+            <g class="scene-code-branch">
+              <path pathLength="1" d="M886 112h25v30h19M886 163h17v22h27"/>
+              <circle cx="930" cy="142" r="3.5"/>
+              <circle cx="930" cy="185" r="3.5"/>
+            </g>
+          </g>
+        </svg>
+        <div class="hero-cover" id="hero-cover"><span id="hero-cover-glyph"><svg class="cover-icon" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-cover-note"/></svg></span><img class="cover-img" id="hero-cover-img" alt="" hidden /></div>
+        <div class="hero-main">
+          <div class="eyebrow" id="hero-eyebrow">当前状态</div>
+          <h2 id="hero-title">奋笔疾书</h2>
+          <p class="hero-artist" id="hero-artist" hidden></p>
+          <p class="hero-sub" id="hero-sub">紧迫 · 推进 · 高能量</p>
+          <div class="badges" id="hero-badges"></div>
+          <div class="va" id="hero-va">
+            <div class="va-row">
+              <span>效价</span>
+              <div class="va-track"><i id="va-v"></i></div>
+              <b id="va-v-num">–</b>
+            </div>
+            <div class="va-row">
+              <span>唤醒</span>
+              <div class="va-track"><i id="va-a"></i></div>
+              <b id="va-a-num">–</b>
+            </div>
+          </div>
+        </div>
+        <div class="hero-side">
+          <div class="monitor-head">
+            <span id="visual-mode">音频信号</span>
+            <span class="monitor-status"><i></i><span id="visual-playback">STANDBY</span></span>
+          </div>
+          <canvas id="studio-visual" width="360" height="96" aria-label="实时音频信号监视器"></canvas>
+          <div class="hero-actions">
+            <button class="hero-play" id="hero-play">
+              <svg class="ic"><use href="#i-play"/></svg>
+              <span id="hero-play-label">播放推荐曲目</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <div class="grid2">
+        <section class="panel queue-panel">
+          <div class="panel-head">
+            <h2 id="queue-title">状态歌单</h2>
+            <span class="hint" id="queue-hint"></span>
+          </div>
+          <div class="track-list" id="queue"></div>
+        </section>
+
+        <section class="panel map-panel">
+          <div class="panel-head">
+            <h2>情绪地图</h2>
+            <span class="hint">点击圆点播放</span>
+          </div>
+          <div class="mood-map">
+            <svg id="map-svg" viewBox="0 0 460 280" role="img" aria-label="曲目情绪地图"></svg>
+          </div>
+          <div class="map-legend" aria-label="散点图例">
+            <span><i class="map-legend-dot in-station"></i>本状态适配</span>
+            <span><i class="map-legend-dot other"></i>其他歌曲</span>
+            <span><i class="map-legend-dot current"></i>正在播放</span>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="playerbar">
+    <div class="pb-track">
+      <div class="pb-cover" id="pb-cover"><span id="pb-cover-glyph"><svg class="cover-icon" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-cover-note"/></svg></span><img class="cover-img" id="pb-cover-img" alt="" hidden /></div>
+      <div class="pb-meta">
+        <div class="pb-name" id="pb-name">未播放</div>
+        <div class="pb-sub" id="pb-sub">奋笔疾书</div>
+      </div>
+    </div>
+
+    <div class="pb-center">
+      <div class="pb-controls">
+        <button class="icon-btn" id="btn-shuffle" title="随机播放" aria-label="随机播放">
+          <svg class="ic"><use href="#i-shuffle"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-prev" title="上一首" aria-label="上一首">
+          <svg class="ic"><use href="#i-prev"/></svg>
+        </button>
+        <button class="play-btn" id="btn-play" title="播放 / 暂停" aria-label="播放或暂停">
+          <svg class="ic" id="play-icon"><use href="#i-play"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-next" title="下一首" aria-label="下一首">
+          <svg class="ic"><use href="#i-next"/></svg>
+        </button>
+        <button class="icon-btn repeat-btn" id="btn-repeat" title="循环：关闭" aria-label="切换循环模式">
+          <svg class="ic"><use href="#i-repeat"/></svg>
+          <span class="repeat-one" id="repeat-one">1</span>
+        </button>
+        <button class="icon-btn" id="btn-lyrics" title="歌词视图 (L)" aria-label="切换歌词视图">
+          <svg class="ic"><use href="#i-lyrics"/></svg>
+        </button>
+      </div>
+      <div class="pb-progress">
+        <span class="time" id="time-cur">0:00</span>
+        <input class="range seek" type="range" id="seek" min="0" max="1000" value="0" step="1" aria-label="播放进度" />
+        <span class="time" id="time-dur">0:00</span>
+      </div>
+    </div>
+
+    <div class="pb-right">
+      <button class="icon-btn" id="btn-mute" title="静音" aria-label="静音">
+        <svg class="ic" id="vol-icon"><use href="#i-volume"/></svg>
+      </button>
+      <input class="range vol" type="range" id="vol" min="0" max="100" value="80" step="1" aria-label="音量" />
+    </div>
+  </footer>
+
+  <aside class="lyrics-drawer" id="lyrics-drawer" aria-hidden="true" aria-label="歌词视图">
+    <div class="lyrics-head">
+      <div class="lyrics-head-text">
+        <div class="lyrics-title" id="lyrics-title">歌词</div>
+        <div class="lyrics-sub" id="lyrics-sub"></div>
+      </div>
+      <button class="icon-btn" id="lyrics-close" title="关闭歌词视图" aria-label="关闭歌词视图">
+        <svg class="ic"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <div class="lyrics-body" id="lyrics-body">
+      <div class="lyrics-empty" id="lyrics-empty">还没有正在播放的曲目</div>
+      <div class="lyrics-lines" id="lyrics-lines"></div>
+    </div>
+    <div class="lyrics-foot">
+      <span class="lyrics-live"><i></i><span id="lyrics-transport">STANDBY</span></span>
+      <span id="lyrics-hint">L 关闭</span>
+    </div>
+  </aside>
+
+  <dialog class="about-dialog" id="about-dialog" aria-labelledby="about-title" aria-describedby="about-description">
+    <div class="about-shell">
+      <header class="about-head">
+        <div class="about-brand">
+          <img src="./logo.svg" alt="" width="48" height="48" />
+          <div>
+            <h2 id="about-title">Work Mode x Listening Room</h2>
+          </div>
+        </div>
+        <button class="icon-btn" id="about-close" type="button" title="关闭关于窗口" aria-label="关闭关于窗口">
+          <svg class="ic" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </header>
+      <div class="about-body">
+        <p class="about-description" id="about-description">本地音乐情绪分析与氛围播放器。音频分析和播放均在本机完成。</p>
+        <div class="about-meta" aria-label="应用版本与许可证">
+          <div><span>VERSION</span><strong id="app-version">v0.1.0</strong></div>
+          <div><span>LICENSE</span><strong>MIT</strong></div>
+        </div>
+        <div class="about-copyright">
+          <strong>Copyright 2026 WEI Shengnan</strong>
+        </div>
+        <section class="about-attribution" aria-labelledby="attribution-title">
+          <div class="about-section-head">
+            <h3 id="attribution-title">第三方资源与归属</h3>
+          </div>
+          <ul class="attribution-list">
+            <li><div><strong>LvW-MusicTag</strong><span class="attribution-license">Apache-2.0</span></div><p>模型、元数据与移植前端 · Copyright 2026 Lucas Van De Weerd</p></li>
+            <li><div><strong>ONNX Runtime Web</strong><span class="attribution-license">MIT</span></div><p>onnxruntime-web / onnxruntime-common · Copyright Microsoft Corporation</p></li>
+            <li><div><strong>WASM Audio Decoders</strong><span class="attribution-license">MIT</span></div><p>FLAC / MP3 解码器封装 · Copyright 2021–2026 Ethan Halsall</p></li>
+            <li><div><strong>libFLAC</strong><span class="attribution-license">Xiph BSD-like</span></div><p>Copyright 2000–2009 Josh Coalson · 2011–2025 Xiph.Org Foundation</p></li>
+            <li><div><strong>libmpg123</strong><span class="attribution-license">LGPL-2.1</span></div><p>Copyright 1995–2020 Michael Hipp and others</p></li>
+            <li><div><strong>@audio/resample-sinc</strong><span class="attribution-license">MIT</span></div><p>抗混叠重采样 · Copyright Dmitry Iv</p></li>
+            <li><div><strong>Meyda</strong><span class="attribution-license">MIT</span></div><p>音频特征提取 · Copyright 2014 Hugh A. Rawlinson, Nevo Segal, Jakub Fiala</p></li>
+            <li><div><strong>codec-parser</strong><span class="attribution-license">LGPL-3.0-or-later</span></div><p>音频帧解析 · 同时包含 GPL-3.0 许可文本</p></li>
+            <li><div><strong>simple-yenc / @eshaz/web-worker</strong><span class="attribution-license">MIT / Apache-2.0</span></div><p>WASM 内联编码与 Worker 封装 · simple-yenc Copyright 2021–2023 Ethan Halsall</p></li>
+            <li><div><strong>LvW 上游训练资源</strong><span class="attribution-license">UPSTREAM NOTICE</span></div><p>Free Music Archive（仅 CC BY / CC0 曲目；元数据 CC BY 4.0）与 LAION CLAP2（Apache-2.0）</p></li>
+          </ul>
+        </section>
+      </div>
+      <footer class="about-foot">完整许可证：<code>LICENSE</code>、<code>NOTICE</code>、<code>THIRD_PARTY_LICENSES/</code></footer>
+    </div>
+  </dialog>
+
+  <div class="toasts" id="toasts"></div>
+  <div class="hover-tooltip" id="hover-tooltip" role="tooltip" aria-hidden="true"></div>
+  <audio id="audio" preload="metadata"></audio>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
+

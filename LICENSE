@@ -1,6 +1,84 @@
 MIT License
 
-Copyright (c) 2026 S. Wei
+Copyright (c) 2026 WEI Shengnan
+
+================================================================================
+SCOPE OF THIS LICENSE
+================================================================================
+
+This license applies only to the original portions of Work Mode x Listening
+Room (the "Project"), as defined below. It does not apply to third-party components,
+model weights, model metadata, or source files ported from third-party
+projects, each of which remains under its own license.
+
+1. DEFINITIONS
+
+1.1 "Original Portions" means all works created by WEI Shengnan that are
+    contained in:
+
+    (a) the src/ and browser/ directories, excluding any source file that is
+        marked in its file header as ported or adapted from a third-party
+        project;
+    (b) the scripts/ directory;
+    (c) the Project's stylesheets, page templates, and documentation; and
+    (d) any other original material in the Project,
+
+    but excluding the models/ directory and all third-party components
+    described in Section 3.
+
+1.2 "Third-Party Components" means all software, model weights, model metadata,
+    and embedded native libraries or WebAssembly binaries that are not part of
+    the Original Portions.
+
+2. LICENSE GRANT
+
+2.1 The Original Portions are licensed under the MIT License, the full text of
+    which appears below.
+2.2 Subject to the terms of the MIT License, any person may use, copy, modify,
+    merge, publish, distribute, sublicense, and/or sell copies of the Original
+    Portions.
+
+3. EXCLUDED MATERIAL
+
+3.1 This license does not apply to, and does not grant any rights in, the
+    following material, which remains licensed under the terms stated:
+
+    (a) Third-party source files ported or adapted by the Project, including
+        src/lvw-frontend.js, which is licensed under the Apache License,
+        Version 2.0;
+
+    (b) the model weights in models/lvw-musictag.onnx and the model metadata
+        in models/labels.json and models/gates.json, which are licensed under
+        the Apache License, Version 2.0; and
+
+    (c) third-party dependencies installed through a package manager, together
+        with any native libraries or WebAssembly binaries embedded in them,
+        which are licensed under their respective licenses.
+
+3.2 The license texts, copyright notices, and redistribution requirements for
+    the Third-Party Components are set out in the THIRD_PARTY_LICENSES/
+    directory, THIRD_PARTY_LICENSES/README.md, and the NOTICE file.
+
+4. ATTRIBUTION AND REDISTRIBUTION
+
+4.1 Any distribution of the Project, in whole or in part, must retain this
+    LICENSE file, the NOTICE file, and the THIRD_PARTY_LICENSES/ directory in
+    their entirety, without removing or altering any copyright or license
+    notice contained in them.
+4.2 Copyright and license notices in the headers of ported source files must
+    be preserved in accordance with the licenses applicable to those files.
+
+5. INTERPRETATION
+
+5.1 This Scope section is provided solely to clarify which material is
+    licensed under the MIT License. It does not modify, limit, or expand the
+    terms of the MIT License.
+5.2 In the event of any conflict between this Scope section and the MIT
+    License text below, the MIT License text governs the license terms.
+
+================================================================================
+MIT LICENSE (FULL TEXT)
+================================================================================
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

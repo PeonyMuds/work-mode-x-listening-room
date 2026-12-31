@@ -1,0 +1,151 @@
+Work Mode x Listening Room
+Copyright 2026 WEI Shengnan
+
+This product includes software developed by third parties.
+
+The original portions of this project are licensed under the MIT License; see
+the LICENSE file in the root of the distribution for the full text.
+
+================================================================================
+Third-party components redistributed with this project
+================================================================================
+
+The full text of each license listed below is included in the
+THIRD_PARTY_LICENSES/ directory of this distribution.
+
+--------------------------------------------------------------------------------
+ONNX Runtime Web (onnxruntime-web, onnxruntime-common) 1.31.1
+Copyright (c) Microsoft Corporation
+Licensed under the MIT License
+  THIRD_PARTY_LICENSES/MIT-onnxruntime-web.txt
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+Node.js runtime (bundled in packaged Windows releases)
+https://nodejs.org/
+Copyright Node.js contributors
+Licensed under the MIT License and other licenses included in the license text
+  runtime/node/node.exe
+  THIRD_PARTY_LICENSES/Node.js-LICENSE.txt
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+WASM Audio Decoders (@wasm-audio-decoders/flac, @wasm-audio-decoders/common,
+mpg123-decoder) — Copyright (c) 2021-2026 Ethan Halsall
+Licensed under the MIT License
+  THIRD_PARTY_LICENSES/MIT-wasm-audio-decoders.txt
+
+  These packages compile the following native libraries into their WASM
+  binaries:
+
+    libFLAC — Copyright (c) 2000-2009 Josh Coalson
+              Copyright (c) 2011-2025 Xiph.Org Foundation
+              Licensed under the Xiph.org BSD-like license
+              THIRD_PARTY_LICENSES/Xiph-BSD-libFLAC.txt
+
+    libmpg123 — Copyright (c) 1995-2020 Michael Hipp and others
+                Licensed under the GNU LGPL 2.1
+                THIRD_PARTY_LICENSES/LPL-2.1-mpg123.txt
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+@audio/resample-sinc 1.4.0
+Copyright (c) Dmitry Iv
+Licensed under the MIT License
+  THIRD_PARTY_LICENSES/MIT-resample-sinc.txt
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+meyda 5.6.3
+Copyright (c) 2014 Hugh A. Rawlinson, Nevo Segal, Jakub Fiala
+Licensed under the MIT License
+  THIRD_PARTY_LICENSES/MIT-meyda.md
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+simple-yenc 1.0.4
+Copyright 2021-2023 Ethan Halsall
+Licensed under the MIT License
+  THIRD_PARTY_LICENSES/MIT-simple-yenc.txt
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+@eshaz/web-worker 1.2.2
+https://github.com/eshaz/web-worker
+Licensed under the Apache License, Version 2.0
+  THIRD_PARTY_LICENSES/Apache-2.0.txt
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+codec-parser 2.5.0
+https://github.com/eshaz/codec-parser
+Licensed under the GNU Lesser General Public License v3.0 or later
+  THIRD_PARTY_LICENSES/LPL-3.0-codec-parser.txt
+  (incorporates the GNU General Public License v3; see
+   THIRD_PARTY_LICENSES/GPL-3.0.txt)
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+LvW-MusicTag (Lucasgitguy-co/LvW-MusicTag) — model weights, model metadata
+(models/labels.json, models/gates.json), and source-code portions derived from
+https://github.com/Gitguy268/lvw-musictag in:
+  src/lvw-frontend.js
+Copyright 2026 Lucas Van De Weerd
+Licensed under the Apache License, Version 2.0
+
+Upstream LICENSE and NOTICE files are redistributed verbatim at:
+  THIRD_PARTY_LICENSES/LvW-MusicTag-LICENSE.txt
+  THIRD_PARTY_LICENSES/LvW-MusicTag-NOTICE.txt
+
+The derived source files carry prominent notices of modification in their
+headers and are licensed under Apache-2.0 (not under this project's MIT license).
+
+In accordance with Section 4(d) of the Apache License, Version 2.0, the
+attribution notices from the upstream LvW-MusicTag NOTICE file are reproduced
+below:
+
+--- Begin verbatim upstream NOTICE (LvW-MusicTag) ---
+LvW-MusicTag
+Copyright 2026 Lucas Van De Weerd
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Training data
+  Free Music Archive audio and metadata via the FMA dataset (Defferrard, Benzi, Vandergheynst and
+  Bresson, "FMA: A Dataset for Music Analysis", ISMIR 2017; metadata CC BY 4.0). Only tracks under
+  CC BY or CC0 were used: 7,282 songs, each credited in CREDITS.csv with its licence. The audio is
+  not in this repository.
+  12,000 synthetic clips made by synth.py (no third-party audio).
+
+Teacher
+  CLAP2-large (laion/clap2-large-audioxl-s1B), Apache-2.0: audio embeddings the mood/theme head
+  was distilled from, and text embeddings of the tag captions.
+
+Evaluation only (not redistributed, not used for training)
+  MTG-Jamendo moodtheme (metadata CC BY-NC-SA 4.0, research only): the validation split chose the
+  caption per tag; the test split was scored once.
+  GiantSteps tempo and key (annotations CC BY-SA 4.0, audio Beatport previews).
+
+Libraries
+  PyTorch (BSD-3-Clause), NumPy and SciPy (BSD-3-Clause), librosa (ISC), numba (BSD-2-Clause),
+  pandas (BSD-3-Clause), scikit-learn (BSD-3-Clause), open_clip (MIT), soundfile and soxr
+  (BSD-3-Clause / LGPL-2.1, used as libraries), ONNX and ONNX Runtime (Apache-2.0 / MIT),
+  onnxruntime-web (MIT), OpenVINO (Apache-2.0), MLX (MIT), gguf (MIT), safetensors (Apache-2.0).
+  ffmpeg is called as a separate program to decode audio.
+
+This project is not affiliated with the Free Music Archive, MTG, Jamendo, Beatport, LAION or any artist.
+--- End verbatim upstream NOTICE (LvW-MusicTag) ---
+--------------------------------------------------------------------------------
+
+================================================================================
+Notes
+================================================================================
+
+This file is provided for attribution purposes in accordance with Section 4(d)
+of the Apache License, Version 2.0, which applies to the components listed
+above that are licensed under that license.
+
+The MIT-licensed and LGPL-licensed components are likewise attributed here for
+convenience; their own license files contain the authoritative attribution
+requirements.
+
+Audio files placed in the audio/ directory are not part of this distribution.

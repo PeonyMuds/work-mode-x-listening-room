@@ -1,0 +1,37 @@
+{
+  "name": "work-mode-x-listening-room",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "files": [
+    "src/",
+    "browser/",
+    "scripts/",
+    "music-cli.cmd",
+    "LICENSE",
+    "NOTICE",
+    "THIRD_PARTY_LICENSES/",
+    "README.md"
+  ],
+  "description": "本地音乐情绪分析工具与按氛围/情绪播放的本地播放器",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "analyze": "node src/cli.js",
+    "serve": "node src/server.js",
+    "start": "node src/service.js start",
+    "stop": "node src/service.js stop",
+    "status": "node src/service.js status",
+    "restart": "node src/service.js restart",
+    "postinstall": "node scripts/download-lvw-model.js"
+  },
+  "dependencies": {
+    "@audio/resample-sinc": "^1.4.0",
+    "@wasm-audio-decoders/flac": "^0.2.12",
+    "meyda": "^5.6.3",
+    "mpg123-decoder": "^1.0.3",
+    "onnxruntime-web": "^1.31.1"
+  }
+}

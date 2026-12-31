@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="ml-title ml-desc">
+  <title id="ml-title">Work Mode x Listening Room</title>
+  <desc id="ml-desc">四色声波穿过四条纵向轨道，象征四种工作状态的平滑音乐编排</desc>
+  <defs>
+    <linearGradient id="ml-wood" x1="8" y1="4" x2="55" y2="61" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ead4ad"/>
+      <stop offset=".46" stop-color="#c89e6d"/>
+      <stop offset="1" stop-color="#9b704c"/>
+    </linearGradient>
+    <linearGradient id="ml-paper" x1="13" y1="8" x2="49" y2="57" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff9e9"/>
+      <stop offset=".58" stop-color="#f1dfbf"/>
+      <stop offset="1" stop-color="#ddbf94"/>
+    </linearGradient>
+    <linearGradient id="ml-sound" x1="14" y1="25" x2="51" y2="40" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#c96f4f"/>
+      <stop offset=".34" stop-color="#9a6888"/>
+      <stop offset=".68" stop-color="#79917a"/>
+      <stop offset="1" stop-color="#587e98"/>
+    </linearGradient>
+    <filter id="ml-shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="1.6" stdDeviation="1.4" flood-color="#49321f" flood-opacity=".28"/>
+    </filter>
+    <clipPath id="ml-clip">
+      <rect x="6" y="6" width="52" height="52" rx="12"/>
+    </clipPath>
+  </defs>
+  <g filter="url(#ml-shadow)">
+    <rect x="1.5" y="1.5" width="61" height="61" rx="16" fill="url(#ml-wood)" stroke="#795538" stroke-width="1.4"/>
+    <rect x="3.4" y="3.4" width="57.2" height="57.2" rx="14" fill="none" stroke="#fff5df" stroke-opacity=".58"/>
+    <rect x="6" y="6" width="52" height="52" rx="12" fill="url(#ml-paper)" stroke="#8c6543" stroke-opacity=".48"/>
+  </g>
+  <g clip-path="url(#ml-clip)" fill="none" stroke="#8f6d4b" stroke-linecap="round" opacity=".12">
+    <path d="M-2 17c16-5 25 4 40-1s24-2 32 0M-4 48c18-6 29 3 43-2s22-1 30 1"/>
+    <path d="M10 4c4 14-1 23 2 36s1 19 0 25M51 2c-4 13 2 25-1 37s-1 19 0 27"/>
+  </g>
+  <g fill="none" stroke="#9b7955" stroke-width="2.1" stroke-linecap="round" opacity=".47">
+    <path d="M21 16v32M28.3 14v36M35.7 14v36M43 16v32"/>
+  </g>
+  <g fill="#f8ead1" stroke="#94704d" stroke-width="1">
+    <circle cx="21" cy="15.5" r="2"/><circle cx="28.3" cy="13.5" r="2"/>
+    <circle cx="35.7" cy="13.5" r="2"/><circle cx="43" cy="15.5" r="2"/>
+    <circle cx="21" cy="48.5" r="2"/><circle cx="28.3" cy="50.5" r="2"/>
+    <circle cx="35.7" cy="50.5" r="2"/><circle cx="43" cy="48.5" r="2"/>
+  </g>
+  <path d="M13.5 34c4.8 0 4.8-11 9.6-11s4.8 18 9.6 18 4.8-15 9.6-15 4.8 7 8.2 7" fill="none" stroke="#fff8e8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M13.5 34c4.8 0 4.8-11 9.6-11s4.8 18 9.6 18 4.8-15 9.6-15 4.8 7 8.2 7" fill="none" stroke="#6f5139" stroke-opacity=".3" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 1)"/>
+  <path d="M13.5 34c4.8 0 4.8-11 9.6-11s4.8 18 9.6 18 4.8-15 9.6-15 4.8 7 8.2 7" fill="none" stroke="url(#ml-sound)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M15.5 31.8c2.2-.7 3.1-6.8 6.1-8.4" fill="none" stroke="#fff7e8" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round"/>
+</svg>
